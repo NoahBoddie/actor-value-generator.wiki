@@ -8,7 +8,7 @@ To get started, you'll need to have an understanding of [toml](https://toml.io/e
 
 1. To create a config, create a toml file within "Data/SKSE/Lexicon/Resources/ActorValueGenerator". (Ex. Example_AVG.toml).
 
-![alt](https://imgur.com/a/OdenXyF)
+
 
 To create an extra value, create a [table](https://toml.io/en/v1.0.0#table) with the name of the extra value you desire. It must have a key named "type" that has a valid type of extra value. The ones that act like regular actor values are Adaptive, but if your use case does not require much manipulating or is player exclusive please consider using Functional or Exclusive extra values. <~> Link to each of those in reference.
 
