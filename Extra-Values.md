@@ -78,4 +78,3 @@ Exclusive extra values are extra values with traits of both adaptive and functio
 **Remember to provide examples of each.
 **I'd like 2 different additives for the get/set members, this being modifier and all. These will apply a copy of the get formula to the all things that are applicable. So modifier would apply the rules to both the temporary and permanent, while all would apply it to ever single modifier
 **I'd like to provide an int for get functions and a string for set functions to be able to pass on their values.
-`ssas`
