@@ -1,6 +1,6 @@
 Actor Value Generator is an SKSE plugin designed to allow mod authors to create additional actor values, or extra values to apply within an skyrim plugin or manipulate via script or SKSE plugin.
 
-To get started, you'll need to have an understanding of toml  <~hyper link it here>, its syntax, and its terminology as I'll be referencing it at times within this documentation. Lastly you'll need LexiconSKSE<~hyper link it here>. I'll only make loose references to some terms from it but largely you can get by without an in depth knowledge of it. (Still where relevant address the documentation <~No documentation exists yet>.)
+To get started, you'll need to have an understanding of [toml](https://toml.io/en/v1.0.0), its syntax, and its terminology as I'll be referencing it at times within this documentation. Lastly you'll need [LexiconSKSE](https://www.nexusmods.com/skyrimspecialedition/mods/153176). I'll only make loose references to some terms from it but largely you can get by without an in depth knowledge of it. (Still where relevant address the documentation <~No documentation exists yet>.)
 you'll need to have LexiconSKSE <~>Nexus link.
 
 ...
