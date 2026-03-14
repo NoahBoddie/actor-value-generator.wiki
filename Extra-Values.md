@@ -1,12 +1,20 @@
 # Overview
 
-Extra values are actor values created by Actor Value Generator. 
-* = required  
-** = required under a specific circumstance specified in italiacs and a slightly different color  
-<!>
+Extra values are actor values created by Actor Value Generator. They can be accessed from within skyrim plugins, in other skse plugins, as well as papyrus scripts. Roughly anything that engages with actor values through the enum value or by string will be able to work with them out of the box.
+
 To create an extra value, it's required that you create a table with its desired name.
 
-type<string>* - The designated type of the extra value.  
+Ex.
+```toml
+[MyValue]
+type = "Adaptive"
+```
+
+### Fields
+The following are fields that are used for all extra values. Required fields are in **bold**, while conditionally required fields and their conditions are in _italiacs_.  
+
+
+**type**\<string\> - The designated type of the extra value.  
 plugins(string[]) - The plugins you'd like to apply this extra value to. By default it's applied to no plugins.  
 alias(string)** - The primary and default actor value you'd like to override when applied either directly through plugins, or through an include list <~> make link
 **Required if plugins is declared
