@@ -68,7 +68,7 @@ get/set.modifier - Assigns the same formula to the temporary and permanent slots
 get/set.all - uses the same formula for all modifiers of the get/set modifiers
 
 skill<bool> - Enables skills if true. Can only be a boolean on functional values, and thus cannot be used in any space where skill advancement is the intention. Defaults to  false.
-
+restrictions<bool>- Determines if it should use access restrictions or not. Defaults to true. *See Include Restrictions for more information.
 
 Exclusive Values
 Exclusive extra values are extra values with traits of both adaptive and functional values. On the player they serve as adaptive values, while on npcs will serve as functional ones. This would be best for situations where a desired extra value only has some input on the player and otherwise, other NPCs aren't within consideration. To this end it shares all settings between both adaptive and functional values
