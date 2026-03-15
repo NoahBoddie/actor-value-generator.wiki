@@ -6,7 +6,7 @@ To get started, you'll need to have an understanding of [toml](https://toml.io/e
 
 # Quick Start
 
-1. To create a config, create a toml file within "Data/SKSE/Lexicon/Resources/ActorValueGenerator". (Ex. Example_AVG.toml).
+1. To create a config, create a toml file within `Data/SKSE/Lexicon/Resources/AVG`. (Ex. Example.toml).
 
 
 
