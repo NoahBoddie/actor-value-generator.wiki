@@ -10,7 +10,7 @@ type = "Adaptive"
 default.formula = "100"
 ```
 
-***
+## Aliases
 
 The kinds of aliases that one can use to apply actor values to forms as well as the order of priority of application (from least priority to most) are as follows:
 
@@ -98,6 +98,18 @@ Exact Form- alias applies directly to the form in question and nothing else
 "::FireDamageFFAimed" = [ "FullResist = ResistFire" ]
 ```
 
+## Include Restrictions
+
+Not all extra values can be included in every location. Certain uses of actor values have more specialized requirements that extra values need to fulfill in order to be used in certain slots. These restrictions are as follows:
+
+* Requires Modifier - An extra values ability to modify it's temporary/permanent modifiers. This is a requirement for an extra value to find itself in a place such as a value modifier effect. This flag is fulfilled automatically in adaptive values, and a functional value fulfills this if it has a set formula for its temporary or permanent modifiers*.
+
+* Requires Damage - An extra values ability to be damaged, reducing it's current but not it's maximum value. This is similarly a requirement for extra values that are used in value modifiers that aren't recoverable, as well as within cast aliasing. This flag is fulfilled automatically in adaptive values, and a functional value fulfills this if it has a set formula for its damage modifiers*.
 
 
 
+* Requires Skill - An extra value's ability to be perceived as a skill and have some level of associated skill data with it. This part doesn't require things like experience, merely for the extra value to have a skills field at all. This would be used in places where skills would be expected for functionality, but not explicitly needed to advance said skill. So examples would be the skill on a weapon or magic skill, or the skill in a condition function.
+
+* Requires Advance - An extra value's ability to advance its experience as a skill, this requirement means the skill **must** implement some form of advancing skill. Current examples would be the condition function [`IsAdvanceSkill`](https://ck.uesp.net/wiki/EPModSkillUsage_IsAdvanceSkill). Skill data is only stored for adaptive values, as such functional values are currently unable to be used in any place that would demand this of them.
+
+  >\* Restrictions of these settings within an functional value can be disabled by setting restrictions<~> to false.
