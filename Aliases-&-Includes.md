@@ -1,22 +1,39 @@
 # Overview
 
-Alias values are a term for an actor value that acts as a stand in for an extra value. While it would be rather nice to just have CK or xEdit integration out of the gate with loading one's extra values, due to actor values id being hard coded in the plugin and extra values having their given space determined at runtime, it would be impossible to store the id that would represent an extra value.  
+Aliases as covered previously<\~> are actor values that serve as a stand in for an extra value to be applied within a skyrim plugin's forms. There are 2 methods of using an alias. First is the easiest, assign it directly to the extra value <\~>. This will automatically replace the use of that actor value with the extra value in all the plugins designated within the plugin field of the extra value.
 
-To get around this unused value assigned to a plugin, or aliased by some other means, will be replaced when all configurations and form data loads, correctly pointing to a created extra value. These aliases can be applied in a number of ways. For each example, imagine that the following actor value has been created:
+The second method is through an include list, which is a table named `Include`, with each entry being an array of strings that control how the alias is to be included. The key represents the what the alias applies to (as well as the type) and the strings in the array represent each extra value, and optionally (but only if the extra value does not have its alias field filled) what specific actor value it replaces.
+
+Ex.
+
+```toml
+[ExampleAV]
+type = "Adaptive"
+alias = "Variable01"
+
+[Include]
+#In the first example the default alias value is applied to the target of ExampleA,
+# while in the second example a custom target is applied to the target of ExampleB
+ExampleA = [ "ExampleAV" ]
+ExampleB = [ "ExampleAV = Variable10" ]
+```
+
+
+## Aliases
+
+While alias application directly through the extra value's settings are fairly straight forward and singlar in their application, include lists have several methods of application. For each example, imagine that the following extra value has been created:
 
 ```toml
 [FullResist]
 type = "Adaptive"
 default.formula = "100"
 ```
+<br>  
 
-## Aliases
-
-The kinds of aliases that one can use to apply actor values to forms as well as the order of priority of application (from least priority to most) are as follows:
-
+The kinds of aliases that one can use to apply extra values to forms as well as the order of priority of application (from least priority to most) are as follows:
 
 - Per Plugin - The most common and most broad method of application, this applies a given alias directly to a plugin, and if this alias is being applied to a form in its source plugin, this change will be inherited. Note that this will make changes to all viable actor values
-
+  - Note: This has the same priority as attaching aliases directly via the extra value's alias and plugin settings.
 ```toml
 #In this example, all forms within "ExamplePlugin.esp" will have the use of "ResistFire" replaced with "FullResist"
 
@@ -97,6 +114,10 @@ Exact Form- alias applies directly to the form in question and nothing else
 #Additionally, one can use the scope seperator followed the editor id. This will be similar in nature to the exact id match but has the priority of  the exact form search
 "::FireDamageFFAimed" = [ "FullResist = ResistFire" ]
 ```
+
+
+  >\* Note: these are not necessary for use within scripts or skse plugins, as those can use the string name of actor values to query their values, which by extension will also query extra values.
+
 
 ## Include Restrictions
 
