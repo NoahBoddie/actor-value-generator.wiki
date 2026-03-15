@@ -12,7 +12,8 @@ To get around this, a value serves as an alias. An unused value assigned to a pl
 
 > Q: What's a formula?
 
-A: Formerly this may have been called a routine/coroutine (I'll be honest it's been so long since that was the terminology it's gone by I've forgotten how it goes). Now, a formula is a function that's created and managed by LexiconSKSE, and will have their own parameters associated with each. If you see a symbol structure akin  to "[`foo(bar)`]" as an expected toml value type, it's refering to a lexicon formula. The value they take are strings, but each may have a different return or parameter type, however they will always usually be targeting an actor (that is to say that "this" or "self" is the actor it's running on).
+A: Formerly this may have been called a routine/coroutine (I'll be honest it's been so long since that was the terminology it's gone by I've forgotten how it goes). Now, a formula is a function that's created and managed by LexiconSKSE, and will have their own parameters associated with each. To identify its use within this documentation note the following "[`foo(bar)`]", the key's name will be followed by a function call like syntax where in this case foo is the return type and bar is the parameter type. The value they take are strings, but each may have a different return or parameter type, however they will always be targeting an actor (that is to say that `this` or `self` is the actor it's running on) unless explicitly stated otherwise.  
+
 
 
 > Q: Lexicon wasn't a requirement before, why is it now?
