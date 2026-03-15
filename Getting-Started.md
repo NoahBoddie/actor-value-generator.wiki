@@ -28,4 +28,4 @@ alias = "Variable01"
 plugins = [ "MyPlugin1.esp", "MyPlugin2.esp", "MyPlugin3.esp" ]
 ```
 
-And with that your extra value is set up to work on MyPlugin1.esp, MyPlugin1.esp, and MyPlugin1.esp if a form uses `Variable01`. 
+And with that your extra value is set up to work on MyPlugin1.esp, MyPlugin2.esp, and MyPlugin3.esp if a form uses `Variable01`. 
